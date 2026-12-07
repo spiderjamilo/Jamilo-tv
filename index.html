@@ -238,27 +238,46 @@
     // ==========================================
     // قسم البيانات الرسمية المنشورة للجميع
     // ==========================================
+       
     let movies = [
+  {
+    "id": "m_1796647391143",
+    "title": "Spider-Man lotus",
+    "poster": "https://m.media-amazon.com/images/M/MV5BZDUwMmZmYWQtZGI3NC00NDJlLThmZTAtNTJkODk3NTJjNGU5XkEyXkFqcGc@._V1_.jpg",
+    "desc": "تدور أحداث فيلم المعجبين (Fan Film) Spider-Man: Lotus حول فترة ما بعد الحزن الشديد التي يعيشها بيتر باركر عقب وفاة حبيبته \"غوين ستيسي\"، حيث يقرر اعتزال دور الرجل العنكبوت لشعوره بالذنب وعدم الجدوى. تتغير الأمور عندما يتلقى رسالة من طفل مريض بمرض عضال يطلب فيها لقاء بطله المفضل (سبايدرمان) قبل وفاته. يضطر بيتر لارتداء البدلة الحمراء والزرقاء مجدداً ليجد نفسه في رحلة إنسانية وعاطفية تغير نظرته للحياة والمسؤولية.\nاقتراحات لوصف النشر (جاهزة للنسخ)\nوصف قصير وجذاب (مناسب لتيك توك، ريلز، وشورتس):\nبعد فقدان غوين ستيسي، يقرر بيتر باركر اعتزال كونه سبايدرمان للأبد.. لكن رسالة واحدة من طفل مريض تغير كل شيء! 🕷️💔",
+    "qualities": [
       {
-        id: "m1",
-        title: "Spider-Man: Lotus (2023)",
-        poster: "https://m.media-amazon.com/images/M/MV5BNjM2OTYwMzAtZjg2Yi00YjU3LWI5ZTgtZTRjYjBhMDY1ZDEyXkEyXkFqcGdeQXVyMTQ4NTgxNzYx._V1_.jpg",
-        desc: "فيلم معجبين درامي يتناول حزن بيتر باركر بعد فقدان غوين ستيسي وتفكيره في التخلي عن بدلة سبايدرمان.",
-        qualities: [{ label: "1080p", msgId: 2 }]
+        "label": "360p",
+        "msgId": 3
       }
-    ];
+    ]
+  }
+];
 
     let cartoons = [
+  {
+    "id": "c_1796647576357",
+    "title": "Spider-Man the new animated series",
+    "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8yA5dAjEUUvm5R6SpAzj_ie04KFDUZYLMZdkXYAOZRapeLTARfYgYqQ&s=10",
+    "desc": "تدور أحداث مسلسل الرسوم المتحركة Spider-Man: The New Animated Series (الذي عُرض عام 2003) حول فترة التحاق \"بيتر باركر\" بالجامعة. يحاول بيتر الموازنة بين حياته الجامعية الجديدة وعلاقته المتقلبة مع \"ماري جين واتسون\" وصديقه \"هاري أوزبورن\" (الذي يحمّل سبايدرمان مسؤولية وفاة والده)، وبين محاربة موجة جديدة من الأشرار الخارقين في مدينة نيويورك. يتميز المسلسل بأسلوب رسوم ثلاثية الأبعاد (CGI) بتقنية تظليل خاص (Cel-shading)، وبنبرة أكثر نضجاً وقتامة من مسلسلات الكرتون المعتادة في تلك الفترة",
+    "seasons": [
       {
-        id: "c1",
-        title: "Spider-Man: The New Animated Series",
-        poster: "https://m.media-amazon.com/images/M/MV5BMTY5NTY3MzY0OV5BMl5BanBnXkFtZTcwMzI0MjUyMQ@@._V1_.jpg",
-        desc: "يحكي المسلسل عن بيتر باركر في بداية حياته الجامعية بنيويورك مع صديقيه هاري أوزبورن وماري جين واتسون، حيث يحاول التوفيق بين دراسته وحياته اليومية وبين مهمته السرية كـ سبايدرمان لمحاربة الجريمة والأشرار.",
-        seasons: [{ season: 1, episodes: [{ title: "الحلقة 1", msgId: 3 }] }]
+        "season": 1,
+        "episodes": [
+          {
+            "title": "الحلقة 1",
+            "msgId": 5
+          }
+        ]
       }
-    ];
+    ]
+  }
+];
 
     let series = [];
+
+    
+    
     // ==========================================
           function loadLocalOverrides() {
       const saved = localStorage.getItem("jamilo_tv_db_v2");
