@@ -1,389 +1,658 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>تفرّج - JAMILO TV</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --bg: #0b0c10; --card: #161822; --inp: #1f2230;
-            --pri: #e50914; --txt: #fff; --mut: #9ca3af; --brd: #2a2e3f;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--txt); padding-bottom: 40px; }
-        header { background: rgba(11,12,16,0.95); padding: 14px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--brd); }
-        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .logo { font-size: 20px; font-weight: 800; color: var(--pri); }
-        .adm-btn { background: var(--card); border: 1px solid var(--brd); color: var(--txt); padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; }
-        .search { width: 100%; background: var(--card); border: 1px solid var(--brd); border-radius: 10px; padding: 9px 14px; color: #fff; font-size: 14px; outline: none; }
-        .cats { display: flex; gap: 8px; padding: 12px 14px; overflow-x: auto; scrollbar-width: none; }
-        .cats::-webkit-scrollbar { display: none; }
-        .cat { background: var(--card); color: var(--mut); border: 1px solid var(--brd); padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-        .cat.active { background: var(--pri); color: #fff; border-color: var(--pri); }
-        .empty { text-align: center; padding: 60px 20px; color: var(--mut); }
-        .empty h3 { color: #fff; margin-bottom: 8px; }
-              .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
-        .card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--brd); cursor: pointer; }
-        .poster { width: 100%; height: 205px; object-fit: cover; background: #1f2230; display: block; }
-        .info { padding: 10px; }
-        .title { font-size: 14px; font-weight: 700; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--mut); }
-        .badge { background: rgba(229,9,20,0.2); color: #ff4d57; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 999; flex-direction: column; padding: 15px; overflow-y: auto; }
-        .modal.open { display: flex; }
-        .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--brd); }
-        .close { background: #2e3242; color: #fff; border: none; padding: 7px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-        .desc { color: var(--mut); font-size: 14px; line-height: 1.6; background: var(--card); padding: 12px; border-radius: 10px; margin-bottom: 14px; }
-        .sec-box { background: var(--card); border: 1px solid var(--brd); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-        .sec-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #fff; }
-        .opt-btn { display: inline-block; background: var(--inp); color: #fff; border: 1px solid var(--brd); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; margin: 4px; cursor: pointer; }
-        .opt-btn.go { background: var(--pri); border-color: var(--pri); }
-        .fg { margin-bottom: 11px; }
-        .fg label { display: block; font-size: 13px; color: var(--mut); margin-bottom: 4px; }
-        .fc { width: 100%; background: var(--inp); border: 1px solid var(--brd); color: #fff; padding: 9px; border-radius: 8px; font-size: 14px; outline: none; }
-        .row { display: flex; gap: 7px; margin-bottom: 7px; }
-        .btn-p { width: 100%; background: var(--pri); color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-        .btn-s { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-        .btn-o { width: 100%; background: transparent; border: 1px dashed var(--brd); color: var(--mut); padding: 7px; border-radius: 8px; font-size: 12px; cursor: pointer; margin-top: 4px; }
-        .adm-item { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 9px; border-radius: 8px; margin-bottom: 7px; border: 1px solid var(--brd); font-size: 13px; }
-        .del { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 12px; cursor: pointer; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JAMILO TV</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151b26;
+      --card-hover: #1d2534;
+      --accent: #e50914;
+      --accent-2: #2563eb;
+      --gold: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #263042;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 14, 20, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
+    .logo span { color: var(--accent); }
+    .admin-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+    }
+    .search-bar { padding: 12px 16px 0; }
+    .search-bar input {
+      width: 100%; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-size: 0.95rem;
+    }
+    .tabs { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; }
+    .tab {
+      flex: 1; text-align: center; padding: 10px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 16px; }
+    @media (min-width: 600px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: transform 0.15s;
+      display: flex; flex-direction: column;
+    }
+    .card:active { transform: scale(0.98); }
+    .poster-wrap { position: relative; width: 100%; aspect-ratio: 2 / 3; background: #1f2937; }
+    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rating-badge {
+      position: absolute; top: 8px; left: 8px; background: rgba(0, 0, 0, 0.78);
+      color: var(--gold); padding: 3px 7px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    }
+    .card-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-title { font-size: 0.92rem; font-weight: 700; margin: 0 0 4px; line-height: 1.3; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); }
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.85); overflow-y: auto; padding: 16px;
+    }
+    .modal.open { display: block; }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      max-width: 560px; margin: 10px auto 40px; padding: 16px; position: relative;
+    }
+    .close-btn {
+      background: #263042; color: #fff; border: none; border-radius: 8px;
+      padding: 6px 12px; cursor: pointer; float: left; font-weight: bold;
+    }
+    .detail-header { display: flex; gap: 14px; margin-top: 10px; clear: both; }
+    .detail-poster { width: 105px; height: 155px; object-fit: cover; border-radius: 10px; background: #1f2937; flex-shrink: 0; }
+    .detail-meta h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .detail-meta p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
+    .section-title { margin: 18px 0 10px; font-size: 0.98rem; border-right: 3px solid var(--accent); padding-right: 8px; }
+    .btn-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .watch-btn {
+      background: var(--accent-2); color: #fff; border: none; padding: 9px 14px;
+      border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .season-select, .input-field, .textarea-field {
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); margin-bottom: 8px; font-size: 0.9rem;
+    }
+    .stars-input { display: flex; gap: 6px; font-size: 1.6rem; cursor: pointer; margin-bottom: 8px; user-select: none; }
+    .star { color: #4b5563; }
+    .star.active { color: var(--gold); }
+    .primary-btn {
+      width: 100%; padding: 10px; border-radius: 8px; border: none;
+      background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.92rem;
+    }
+    .secondary-btn {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #1f2937; color: #fff; font-weight: 600; cursor: pointer; font-size: 0.9rem; margin-top: 6px;
+    }
+    .comment-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; }
+    .comment-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .comment-author { font-weight: 700; color: #e5e7eb; }
+    .comment-stars { color: var(--gold); }
+    .comment-body { font-size: 0.86rem; color: #d1d5db; margin: 0; }
+    .admin-tabs { display: flex; gap: 6px; margin: 12px 0; clear: both; }
+    .admin-tab {
+      flex: 1; padding: 8px 6px; font-size: 0.8rem; text-align: center; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-weight: 600;
+    }
+    .admin-tab.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+    .admin-panel-section { display: none; }
+    .admin-panel-section.active { display: block; }
+    .code-box {
+      width: 100%; height: 180px; background: #05070a; color: #10b981;
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      font-family: monospace; font-size: 0.78rem; direction: ltr; text-align: left;
+    }
+    .row-item {
+      display: flex; justify-content: space-between; align-items: center; background: var(--bg);
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 6px; font-size: 0.85rem;
+    }
+    .danger-btn { background: #991b1b; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; }
+    .empty-msg { text-align: center; color: var(--muted); padding: 30px 10px; grid-column: 1 / -1; }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="top">
-            <div class="logo">🎬 تفرّج</div>
-            <button class="adm-btn" onclick="openAdminAuth()">⚙️ الإدارة</button>
-        </div>
-        <input type="text" class="search" id="searchInput" placeholder="ابحث عن فيلم أو كرتون...">
-    </header>
-
-    <div class="cats">
-        <button class="cat active" onclick="filterCat('all', this)">الكل</button>
-        <button class="cat" onclick="filterCat('movie', this)">أفلام</button>
-        <button class="cat" onclick="filterCat('cartoon', this)">كرتون</button>
-    </div>
-
-    <div class="empty" id="emptyState" style="display:none;">
-        <h3>القائمة فارغة حالياً 📭</h3>
-        <p>افتح الإدارة لإضافة فيلم بدقاته أو كرتون بمواسمه وحلقاته.</p>
-    </div>
-
-    <div class="grid" id="grid"></div>
-
-    <!-- نافذة التفاصيل والاختيار -->
+  <header>
+    <div class="logo">JAMILO <span>TV</span></div>
+    <button class="admin-btn" onclick="openAdmin()">⚙️ الإدارة</button>
+  </header>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ابحث عن فيلم، كرتون، أو مسلسل..." oninput="renderGrid()" />
+  </div>
+  <div class="tabs">
+    <div class="tab active" data-cat="movies" onclick="switchCategory('movies')">🎬 الأفلام</div>
+    <div class="tab" data-cat="cartoons" onclick="switchCategory('cartoons')">🧸 الكرتون</div>
+    <div class="tab" data-cat="series" onclick="switchCategory('series')">📺 المسلسلات</div>
+  </div>
+  <div class="grid" id="contentGrid"></div>
     <div class="modal" id="detailModal">
-        <div class="m-head">
-            <h3 id="dTitle">العنوان</h3>
-            <button class="close" onclick="closeDetail()">إغلاق ✕</button>
-        </div>
-        <p class="desc" id="dDesc"></p>
-        <div id="dOptions"></div>
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('detailModal')">إغلاق ✕</button>
+      <div id="detailContent"></div>
     </div>
+  </div>
 
-    <!-- نافذة الإدارة -->
-    <div class="modal" id="adminModal">
-        <div class="m-head">
-            <h3>➕ إضافة محتوى جديد</h3>
-            <button class="close" onclick="closeAdmin()">إغلاق ✕</button>
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('adminModal')">إغلاق ✕</button>
+      <h3 style="margin: 0 0 8px;">لوحة إدارة JAMILO TV</h3>
+
+      <div class="admin-tabs">
+        <div class="admin-tab active" onclick="switchAdminTab('addNew')">➕ إضافة عمل</div>
+        <div class="admin-tab" onclick="switchAdminTab('editExisting')">✏️ تعديل / حلقات</div>
+        <div class="admin-tab" onclick="switchAdminTab('exportCode')">📋 نسخ الكود</div>
+      </div>
+
+      <div class="admin-panel-section active" id="admin-addNew">
+        <label style="font-size:0.84rem; color:var(--muted);">القسم:</label>
+        <select id="newType" class="input-field" onchange="toggleNewTypeFields()">
+          <option value="movies">🎬 فيلم (movies)</option>
+          <option value="cartoons">🧸 كرتون (cartoons)</option>
+          <option value="series">📺 مسلسل (series)</option>
+        </select>
+
+        <input type="text" id="newTitle" class="input-field" placeholder="اسم العمل" />
+        <input type="text" id="newPoster" class="input-field" placeholder="رابط صورة البوستر المباشر (https://...)" />
+        <textarea id="newDesc" class="textarea-field" rows="2" placeholder="وصف مختصر للقصة..."></textarea>
+
+        <div id="movieInitialFields">
+          <input type="text" id="newQuality" class="input-field" placeholder="الدقة الأولى (مثال: 1080p)" value="1080p" />
+          <input type="number" id="newMovieMsgId" class="input-field" placeholder="رقم الرسالة في قناة @jamilo_TV" />
         </div>
 
-        <div class="fg">
-            <label>الاسم:</label>
-            <input type="text" id="inTitle" class="fc" placeholder="اسم الفيلم أو الكرتون">
+        <div id="showInitialFields" style="display:none;">
+          <input type="number" id="newSeasonNum" class="input-field" placeholder="رقم الموسم (مثال: 1)" value="1" />
+          <input type="text" id="newEpTitle" class="input-field" placeholder="عنوان الحلقة الأولى (مثال: الحلقة 1)" value="الحلقة 1" />
+          <input type="number" id="newEpMsgId" class="input-field" placeholder="رقم رسالة الحلقة في قناة @jamilo_TV" />
         </div>
 
-        <div class="fg">
-            <label>النوع:</label>
-            <select id="inType" class="fc" onchange="toggleTypeFields()">
-                <option value="movie">فيلم (خيار الدقات)</option>
-                <option value="cartoon">كرتون (مواسم وحلقات)</option>
-            </select>
-        </div>
+        <button class="primary-btn" onclick="addNewItem()">حفظ وإضافة العمل</button>
+      </div>
 
-        <div class="fg">
-            <label>السنة (اختياري):</label>
-            <input type="text" id="inYear" class="fc" placeholder="مثال: 2026">
-        </div>
+      <div class="admin-panel-section" id="admin-editExisting">
+        <label style="font-size:0.84rem; color:var(--muted);">اختر القسم:</label>
+        <select id="editCatSelect" class="input-field" onchange="populateEditItems()">
+          <option value="movies">🎬 الأفلام (movies)</option>
+          <option value="cartoons">🧸 الكرتون (cartoons)</option>
+          <option value="series">📺 المسلسلات (series)</option>
+        </select>
 
-        <div class="fg">
-            <label>رابط البوستر:</label>
-            <input type="text" id="inPoster" class="fc" placeholder="https://...">
-        </div>
+        <label style="font-size:0.84rem; color:var(--muted);">اختر العمل للتعديل:</label>
+        <select id="editItemSelect" class="input-field" onchange="loadEditItemDetails()"></select>
 
-        <div class="fg">
-            <label>الوصف:</label>
-            <textarea id="inDesc" class="fc" rows="2" placeholder="وصف مختصر..."></textarea>
-        </div>
+        <div id="editItemBox" style="display:none; margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">
+          <input type="text" id="editTitle" class="input-field" placeholder="اسم العمل" />
+          <input type="text" id="editPoster" class="input-field" placeholder="رابط البوستر" />
+          <textarea id="editDesc" class="textarea-field" rows="2" placeholder="الوصف"></textarea>
+          <button class="secondary-btn" onclick="saveBasicEdit()">💾 حفظ تعديل الاسم والبوستر والوصف</button>
 
-        <!-- حقول الفيلم: الدقات -->
-        <div id="movieFields" class="sec-box">
-            <div class="sec-title">🎞 دقات الفيلم وكود/رابط رسالة القناة:</div>
-            <div id="qualitiesBox">
-                <div class="row">
-                    <input type="text" class="fc q-lbl" style="width:35%" placeholder="1080p" value="1080p">
-                    <input type="text" class="fc q-code" style="width:65%" placeholder="مثال: 15 أو رابط رسالة القناة">
-                </div>
+          <div id="addQualityBox" style="display:none; margin-top:12px;">
+            <div class="section-title">إضافة دقة جديدة للفيلم</div>
+            <input type="text" id="addQName" class="input-field" placeholder="الدقة (مثال: 720p)" />
+            <input type="number" id="addQMsgId" class="input-field" placeholder="رقم الرسالة في @jamilo_TV" />
+            <button class="primary-btn" onclick="addQualityToMovie()">➕ إضافة الدقة</button>
+            <div id="existingQualitiesList" style="margin-top:8px;"></div>
+          </div>
+
+          <div id="addEpisodeBox" style="display:none; margin-top:12px;">
+            <div class="section-title">إضافة حلقة جديدة (أو موسم جديد)</div>
+            <input type="number" id="addEpSeason" class="input-field" placeholder="رقم الموسم (مثال: 1)" value="1" />
+            <input type="text" id="addEpName" class="input-field" placeholder="اسم الحلقة (مثال: الحلقة 2)" />
+            <input type="number" id="addEpMsgId" class="input-field" placeholder="رقم الرسالة في @jamilo_TV" />
+            <button class="primary-btn" onclick="addEpisodeToShow()">➕ إضافة الحلقة</button>
+            <div id="existingEpisodesList" style="margin-top:8px;"></div>
+          </div>
+
+          <button class="danger-btn" style="width:100%; padding:9px; margin-top:14px;" onclick="deleteCurrentItem()">🗑️ حذف هذا العمل بالكامل</button>
+        </div>
+      </div>
+
+      <div class="admin-panel-section" id="admin-exportCode">
+        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
+          اضغط <b>نسخ الكود</b> ثم الصقه مكان قسم البيانات في ملف <code>index.html</code> على GitHub ليظهر للجميع:
+        </p>
+        <textarea id="exportedCodeArea" class="code-box" readonly></textarea>
+        <button class="primary-btn" style="margin-top:8px;" onclick="copyExportedCode()">📋 نسخ الكود الجاهز</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BOT_USERNAME = "JAMILO_TV_BOT";
+    const ADMIN_PASS = "jamilo_2026";
+
+    // ==========================================
+    // قسم البيانات الرسمية المنشورة للجميع
+    // ==========================================
+    let movies = [
+      {
+        id: "m1",
+        title: "Spider-Man: Lotus (2023)",
+        poster: "https://m.media-amazon.com/images/M/MV5BNjM2OTYwMzAtZjg2Yi00YjU3LWI5ZTgtZTRjYjBhMDY1ZDEyXkEyXkFqcGdeQXVyMTQ4NTgxNzYx._V1_.jpg",
+        desc: "فيلم معجبين درامي يتناول حزن بيتر باركر بعد فقدان غوين ستيسي وتفكيره في التخلي عن بدلة سبايدرمان.",
+        qualities: [{ label: "1080p", msgId: 2 }]
+      }
+    ];
+
+    let cartoons = [
+      {
+        id: "c1",
+        title: "Spider-Man: The New Animated Series",
+        poster: "https://m.media-amazon.com/images/M/MV5BMTY5NTY3MzY0OV5BMl5BanBnXkFtZTcwMzI0MjUyMQ@@._V1_.jpg",
+        desc: "يحكي المسلسل عن بيتر باركر في بداية حياته الجامعية بنيويورك مع صديقيه هاري أوزبورن وماري جين واتسون، حيث يحاول التوفيق بين دراسته وحياته اليومية وبين مهمته السرية كـ سبايدرمان لمحاربة الجريمة والأشرار.",
+        seasons: [{ season: 1, episodes: [{ title: "الحلقة 1", msgId: 3 }] }]
+      }
+    ];
+
+    let series = [];
+    // ==========================================
+          function loadLocalOverrides() {
+      const saved = localStorage.getItem("jamilo_tv_db_v2");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.movies)) movies = parsed.movies;
+          if (Array.isArray(parsed.cartoons)) cartoons = parsed.cartoons;
+          if (Array.isArray(parsed.series)) series = parsed.series;
+        } catch (e) {}
+      }
+    }
+
+    function saveLocalOverrides() {
+      localStorage.setItem("jamilo_tv_db_v2", JSON.stringify({ movies, cartoons, series }));
+      updateExportBox();
+    }
+
+    loadLocalOverrides();
+
+    let currentCategory = "movies";
+    let currentDetailItem = null;
+    let selectedStar = 5;
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    function getListByCat(cat) {
+      if (cat === "movies") return movies;
+      if (cat === "cartoons") return cartoons;
+      return series;
+    }
+
+    function getReviews(itemId) {
+      try { return JSON.parse(localStorage.getItem("jamilo_reviews_" + itemId)) || []; }
+      catch (e) { return []; }
+    }
+
+    function saveReview(itemId, review) {
+      const list = getReviews(itemId);
+      list.unshift(review);
+      localStorage.setItem("jamilo_reviews_" + itemId, JSON.stringify(list));
+    }
+
+    function getAverageRating(itemId) {
+      const list = getReviews(itemId);
+      if (!list.length) return null;
+      return (list.reduce((acc, r) => acc + r.stars, 0) / list.length).toFixed(1);
+    }
+
+    function switchCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("contentGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = getListByCat(currentCategory).filter(item => item.title.toLowerCase().includes(query));
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-msg">لا توجد عناصر في هذا القسم حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const avg = getAverageRating(item.id);
+        const badge = avg ? `<div class="rating-badge">★ ${avg}</div>` : "";
+        let subText = currentCategory === "movies"
+          ? `${(item.qualities || []).length} دقة متوفرة`
+          : `${(item.seasons || []).length} موسم • ${(item.seasons || []).reduce((s, sn) => s + sn.episodes.length, 0)} حلقة`;
+
+        return `
+          <div class="card" onclick="openDetail('${currentCategory}', '${item.id}')">
+            <div class="poster-wrap">
+              ${badge}
+              <img src="${item.poster}" alt="${item.title}" onerror="this.src='https://via.placeholder.com/300x450/1f2937/9ca3af?text=JAMILO+TV'" />
             </div>
-            <button type="button" class="btn-o" onclick="addQuality()">+ إضافة دقة أخرى</button>
+            <div class="card-info">
+              <h3 class="card-title">${item.title}</h3>
+              <div class="card-sub">${subText}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openBotLink(msgId) {
+      const url = `https://t.me/${BOT_USERNAME}?start=${msgId}`;
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+
+    function openDetail(cat, id) {
+      const item = getListByCat(cat).find(x => x.id === id);
+      if (!item) return;
+      currentDetailItem = { cat, item };
+      selectedStar = 5;
+
+      let watchHtml = "";
+      if (cat === "movies") {
+        const btns = (item.qualities || []).map(q =>
+          `<button class="watch-btn" onclick="openBotLink(${q.msgId})">▶ مشاهدة ${q.label}</button>`
+        ).join("");
+        watchHtml = `<div class="section-title">اختر الدقة للمشاهدة عبر البوت</div><div class="btn-list">${btns || "لا توجد روابط بعد"}</div>`;
+      } else {
+        const seasons = item.seasons || [];
+        const options = seasons.map((s, idx) => `<option value="${idx}">الموسم ${s.season}</option>`).join("");
+        watchHtml = `
+          <div class="section-title">اختر الموسم والحلقة</div>
+          ${seasons.length ? `<select id="detailSeasonSelect" class="season-select" onchange="renderDetailEpisodes()">${options}</select>` : ""}
+          <div id="detailEpisodesList" class="btn-list"></div>
+        `;
+      }
+
+      const avg = getAverageRating(item.id);
+      const reviews = getReviews(item.id);
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="detail-header">
+          <img class="detail-poster" src="${item.poster}" onerror="this.src='https://via.placeholder.com/300x450/1f2937/9ca3af?text=JAMILO+TV'" />
+          <div class="detail-meta">
+            <h2>${item.title}</h2>
+            <div style="color:var(--gold); font-size:0.88rem; margin-bottom:6px;">
+              ${avg ? `★ ${avg} / 5 (${reviews.length} تقييم)` : "لا توجد تقييمات بعد"}
+            </div>
+            <p>${item.desc || "لا يوجد وصف متاح."}</p>
+          </div>
         </div>
-
-        <!-- حقول الكرتون: المواسم والحلقات -->
-        <div id="cartoonFields" class="sec-box" style="display:none;">
-            <div class="sec-title">📺 المواسم والحلقات:</div>
-            <div id="seasonsBox"></div>
-            <button type="button" class="btn-o" onclick="addSeason()">+ إضافة موسم جديد</button>
+        ${watchHtml}
+        <div class="section-title">التقييم والتعليقات (من 5 نجوم)</div>
+        <div class="stars-input" id="starsInput">
+          ${[1,2,3,4,5].map(n => `<span class="star active" data-val="${n}" onclick="setStar(${n})">★</span>`).join("")}
         </div>
+        <input type="text" id="reviewName" class="input-field" placeholder="اسمك (اختياري)" />
+        <textarea id="reviewText" class="textarea-field" rows="2" placeholder="اكتب رأيك وتعليقك هنا..."></textarea>
+        <button class="primary-btn" onclick="submitReview()">إرسال التقييم والتعليق</button>
+        <div id="reviewsContainer" style="margin-top:12px;">${renderReviewsList(item.id)}</div>
+      `;
 
-        <button class="btn-p" onclick="saveItem()">💾 حفظ وإضافة</button>
-        <button class="btn-s" onclick="exportHTML()">📋 نسخ الكود الكامل لنشره على GitHub</button>
+      if (cat !== "movies") renderDetailEpisodes();
+      document.getElementById("detailModal").classList.add("open");
+    }
 
-        <h4 style="margin:18px 0 8px;font-size:14px;">🗂 المحتوى المضاف:</h4>
-        <div id="adminList"></div>
-    </div>
-        <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.ready();
+    function renderDetailEpisodes() {
+      const sel = document.getElementById("detailSeasonSelect");
+      const box = document.getElementById("detailEpisodesList");
+      if (!sel || !box || !currentDetailItem) return;
+      const seasonObj = (currentDetailItem.item.seasons || [])[Number(sel.value)];
+      if (!seasonObj || !seasonObj.episodes.length) { box.innerHTML = "لا توجد حلقات في هذا الموسم."; return; }
+      box.innerHTML = seasonObj.episodes.map(ep => `<button class="watch-btn" onclick="openBotLink(${ep.msgId})">▶ ${ep.title}</button>`).join("");
+    }
 
-        const ADMIN_PIN = "jamilo_2026";
-        const TARGET_BOT = "JAMILO_TV_BOT";
+    function setStar(n) {
+      selectedStar = n;
+      document.querySelectorAll("#starsInput .star").forEach(s => s.classList.toggle("active", Number(s.dataset.val) <= n));
+    }
 
-        ///*DATA_START*/
-        let defaultMediaList = [];
-        ///*DATA_END*/
+    function submitReview() {
+      if (!currentDetailItem) return;
+      const name = document.getElementById("reviewName").value.trim() || "مستخدم JAMILO TV";
+      const text = document.getElementById("reviewText").value.trim();
+      if (!text) { alert("يرجى كتابة تعليق قبل الإرسال."); return; }
+      saveReview(currentDetailItem.item.id, { name, stars: selectedStar, text });
+      openDetail(currentDetailItem.cat, currentDetailItem.item.id);
+      renderGrid();
+    }
 
-        let mediaList = JSON.parse(localStorage.getItem('jamilo_tv_media')) || defaultMediaList;
-        let currentCat = 'all';
+    function renderReviewsList(itemId) {
+      const list = getReviews(itemId);
+      if (!list.length) return `<p style="color:var(--muted); font-size:0.84rem;">كن أول من يقيّم ويعلّق!</p>`;
+      return list.map(r => `
+        <div class="comment-item">
+          <div class="comment-top">
+            <span class="comment-author">${r.name}</span>
+            <span class="comment-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+          </div>
+          <p class="comment-body">${r.text}</p>
+        </div>
+      `).join("");
+    }
 
-        // استخراج رقم الرسالة إذا أدخل المستخدم رابط رسالة القناة مثل https://t.me/jamilo_TV/25
-        function cleanPayload(val) {
-            val = val.trim();
-            const match = val.match(/\/(\d+)(?:\?.*)?$/);
-            const raw = match ? match[1] : val;
-            return raw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 50);
-        }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-        function botLink(code) {
-            return `https://t.me/${TARGET_BOT}?start=${encodeURIComponent(cleanPayload(code))}`;
-        }
+    function openAdmin() {
+      const pass = prompt("أدخل كلمة مرور الإدارة:");
+      if (pass !== ADMIN_PASS) { if (pass !== null) alert("كلمة المرور غير صحيحة!"); return; }
+      updateExportBox();
+      populateEditItems();
+      document.getElementById("adminModal").classList.add("open");
+    }
 
-        function renderGrid() {
-            const grid = document.getElementById('grid');
-            const empty = document.getElementById('emptyState');
-            const q = document.getElementById('searchInput').value.toLowerCase();
-            grid.innerHTML = '';
+    function switchAdminTab(tabName) {
+      const names = ["addNew", "editExisting", "exportCode"];
+      document.querySelectorAll(".admin-tab").forEach((el, i) => el.classList.toggle("active", names[i] === tabName));
+      document.querySelectorAll(".admin-panel-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("admin-" + tabName).classList.add("active");
+      if (tabName === "editExisting") populateEditItems();
+      if (tabName === "exportCode") updateExportBox();
+    }
 
-            const list = mediaList.filter(i => (currentCat === 'all' || i.type === currentCat) && i.title.toLowerCase().includes(q));
-            empty.style.display = list.length ? 'none' : 'block';
+    function toggleNewTypeFields() {
+      const t = document.getElementById("newType").value;
+      document.getElementById("movieInitialFields").style.display = t === "movies" ? "block" : "none";
+      document.getElementById("showInitialFields").style.display = t !== "movies" ? "block" : "none";
+    }
 
-            list.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.onclick = () => openDetail(item);
-                card.innerHTML = `
-                    <img class="poster" src="${item.poster}" onerror="this.src='https://via.placeholder.com/300x450/161822/fff?text=TV'" alt="${item.title}">
-                    <div class="info">
-                        <div class="title">${item.title}</div>
-                        <div class="meta">
-                            <span>${item.year || ''}</span>
-                            <span class="badge">${item.type === 'movie' ? 'فيلم' : 'كرتون'}</span>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+    function addNewItem() {
+      const type = document.getElementById("newType").value;
+      const title = document.getElementById("newTitle").value.trim();
+      const poster = document.getElementById("newPoster").value.trim();
+      const desc = document.getElementById("newDesc").value.trim();
+      if (!title) { alert("يرجى كتابة اسم العمل!"); return; }
+      const id = type[0] + "_" + Date.now();
 
-        function filterCat(cat, btn) {
-            currentCat = cat;
-            document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderGrid();
-        }
+      if (type === "movies") {
+        const quality = document.getElementById("newQuality").value.trim() || "1080p";
+        const msgId = Number(document.getElementById("newMovieMsgId").value);
+        if (!msgId) { alert("يرجى إدخال رقم الرسالة من القناة!"); return; }
+        movies.unshift({ id, title, poster, desc, qualities: [{ label: quality, msgId }] });
+      } else {
+        const seasonNum = Number(document.getElementById("newSeasonNum").value) || 1;
+        const epTitle = document.getElementById("newEpTitle").value.trim() || "الحلقة 1";
+        const msgId = Number(document.getElementById("newEpMsgId").value);
+        if (!msgId) { alert("يرجى إدخال رقم رسالة الحلقة من القناة!"); return; }
+        const target = type === "cartoons" ? cartoons : series;
+        target.unshift({ id, title, poster, desc, seasons: [{ season: seasonNum, episodes: [{ title: epTitle, msgId }] }] });
+      }
 
-        document.getElementById('searchInput').addEventListener('input', renderGrid);
+      saveLocalOverrides();
+      renderGrid();
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newPoster").value = "";
+      document.getElementById("newDesc").value = "";
+      document.getElementById("newMovieMsgId").value = "";
+      document.getElementById("newEpMsgId").value = "";
+      alert("تمت الإضافة بنجاح! انسخ الكود من تبويب (نسخ الكود) لنشره للجميع.");
+    }
 
-        function openDetail(item) {
-            document.getElementById('dTitle').innerText = item.title;
-            document.getElementById('dDesc').innerText = item.desc || "لا يوجد وصف.";
-            const box = document.getElementById('dOptions');
-            box.innerHTML = '';
+    function populateEditItems() {
+      const cat = document.getElementById("editCatSelect").value;
+      const list = getListByCat(cat);
+      const sel = document.getElementById("editItemSelect");
+      if (!list.length) {
+        sel.innerHTML = `<option value="">لا توجد عناصر في هذا القسم</option>`;
+        document.getElementById("editItemBox").style.display = "none";
+        return;
+      }
+      sel.innerHTML = list.map(item => `<option value="${item.id}">${item.title}</option>`).join("");
+      loadEditItemDetails();
+    }
 
-            if (item.type === 'movie') {
-                const sec = document.createElement('div');
-                sec.className = 'sec-box';
-                sec.innerHTML = '<div class="sec-title">اختر الدقة للإرسال عبر البوت:</div>';
-                (item.qualities || []).forEach(q => {
-                    const a = document.createElement('a');
-                    a.className = 'opt-btn go';
-                    a.href = botLink(q.code);
-                    a.target = '_blank';
-                    a.innerText = `🎬 ${q.label}`;
-                    sec.appendChild(a);
-                });
-                box.appendChild(sec);
-            } else {
-                (item.seasons || []).forEach(s => {
-                    const sec = document.createElement('div');
-                    sec.className = 'sec-box';
-                    sec.innerHTML = `<div class="sec-title">📺 ${s.name}</div>`;
-                    (s.episodes || []).forEach(ep => {
-                        const a = document.createElement('a');
-                        a.className = 'opt-btn go';
-                        a.href = botLink(ep.code);
-                        a.target = '_blank';
-                        a.innerText = `▶ ${ep.name}`;
-                        sec.appendChild(a);
-                    });
-                    box.appendChild(sec);
-                });
-            }
-            document.getElementById('detailModal').classList.add('open');
-        }
+    function loadEditItemDetails() {
+      const cat = document.getElementById("editCatSelect").value;
+      const id = document.getElementById("editItemSelect").value;
+      const item = getListByCat(cat).find(x => x.id === id);
+      if (!item) { document.getElementById("editItemBox").style.display = "none"; return; }
+      document.getElementById("editItemBox").style.display = "block";
+      document.getElementById("editTitle").value = item.title;
+      document.getElementById("editPoster").value = item.poster || "";
+      document.getElementById("editDesc").value = item.desc || "";
 
-        function closeDetail() { document.getElementById('detailModal').classList.remove('open'); }
+      if (cat === "movies") {
+        document.getElementById("addQualityBox").style.display = "block";
+        document.getElementById("addEpisodeBox").style.display = "none";
+        document.getElementById("existingQualitiesList").innerHTML = (item.qualities || []).map((q, idx) => `
+          <div class="row-item"><span>${q.label} (رسالة #${q.msgId})</span><button class="danger-btn" onclick="removeQuality(${idx})">حذف</button></div>
+        `).join("");
+      } else {
+        document.getElementById("addQualityBox").style.display = "none";
+        document.getElementById("addEpisodeBox").style.display = "block";
+        let html = "";
+        (item.seasons || []).forEach((s, sIdx) => {
+          s.episodes.forEach((ep, eIdx) => {
+            html += `<div class="row-item"><span>م${s.season} - ${ep.title} (#${ep.msgId})</span><button class="danger-btn" onclick="removeEpisode(${sIdx}, ${eIdx})">حذف</button></div>`;
+          });
+        });
+        document.getElementById("existingEpisodesList").innerHTML = html;
+      }
+    }
 
-        function openAdminAuth() {
-            const p = prompt("أدخل رمز الإدارة:");
-            if (p === ADMIN_PIN) {
-                toggleTypeFields();
-                renderAdminList();
-                document.getElementById('adminModal').classList.add('open');
-            } else if (p !== null) {
-                alert("الرمز غير صحيح!");
-            }
-        }
+    function saveBasicEdit() {
+      const cat = document.getElementById("editCatSelect").value;
+      const id = document.getElementById("editItemSelect").value;
+      const item = getListByCat(cat).find(x => x.id === id);
+      if (!item) return;
+      item.title = document.getElementById("editTitle").value.trim() || item.title;
+      item.poster = document.getElementById("editPoster").value.trim();
+      item.desc = document.getElementById("editDesc").value.trim();
+      saveLocalOverrides();
+      renderGrid();
+      populateEditItems();
+      alert("تم حفظ التعديلات!");
+    }
 
-        function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+    function addQualityToMovie() {
+      const id = document.getElementById("editItemSelect").value;
+      const item = movies.find(x => x.id === id);
+      const label = document.getElementById("addQName").value.trim();
+      const msgId = Number(document.getElementById("addQMsgId").value);
+      if (!item || !label || !msgId) { alert("أدخل اسم الدقة ورقم الرسالة!"); return; }
+      item.qualities = item.qualities || [];
+      item.qualities.push({ label, msgId });
+      document.getElementById("addQName").value = "";
+      document.getElementById("addQMsgId").value = "";
+      saveLocalOverrides();
+      loadEditItemDetails();
+      renderGrid();
+    }
 
-        function toggleTypeFields() {
-            const t = document.getElementById('inType').value;
-            document.getElementById('movieFields').style.display = t === 'movie' ? 'block' : 'none';
-            document.getElementById('cartoonFields').style.display = t === 'cartoon' ? 'block' : 'none';
-            if (t === 'cartoon' && document.getElementById('seasonsBox').children.length === 0) {
-                addSeason();
-            }
-        }
+    function removeQuality(idx) {
+      const id = document.getElementById("editItemSelect").value;
+      const item = movies.find(x => x.id === id);
+      if (!item) return;
+      item.qualities.splice(idx, 1);
+      saveLocalOverrides();
+      loadEditItemDetails();
+      renderGrid();
+    }
 
-        function addQuality() {
-            const r = document.createElement('div');
-            r.className = 'row';
-            r.innerHTML = `
-                <input type="text" class="fc q-lbl" style="width:35%" placeholder="720p">
-                <input type="text" class="fc q-code" style="width:65%" placeholder="رقم رسالة القناة أو رابطها">
-            `;
-            document.getElementById('qualitiesBox').appendChild(r);
-        }
+    function addEpisodeToShow() {
+      const cat = document.getElementById("editCatSelect").value;
+      const id = document.getElementById("editItemSelect").value;
+      const item = getListByCat(cat).find(x => x.id === id);
+      const seasonNum = Number(document.getElementById("addEpSeason").value) || 1;
+      const epName = document.getElementById("addEpName").value.trim();
+      const msgId = Number(document.getElementById("addEpMsgId").value);
+      if (!item || !epName || !msgId) { alert("أدخل اسم الحلقة ورقم الرسالة!"); return; }
+      item.seasons = item.seasons || [];
+      let seasonObj = item.seasons.find(s => s.season === seasonNum);
+      if (!seasonObj) {
+        seasonObj = { season: seasonNum, episodes: [] };
+        item.seasons.push(seasonObj);
+        item.seasons.sort((a, b) => a.season - b.season);
+      }
+      seasonObj.episodes.push({ title: epName, msgId });
+      document.getElementById("addEpName").value = "";
+      document.getElementById("addEpMsgId").value = "";
+      saveLocalOverrides();
+      loadEditItemDetails();
+      renderGrid();
+      alert("تمت إضافة الحلقة بنجاح!");
+    }
 
-        function addSeason() {
-            const sBox = document.getElementById('seasonsBox');
-            const idx = sBox.children.length + 1;
-            const sDiv = document.createElement('div');
-            sDiv.className = 'sec-box season-block';
-            sDiv.innerHTML = `
-                <div class="fg">
-                    <label>اسم الموسم:</label>
-                    <input type="text" class="fc s-name" value="الموسم ${idx}">
-                </div>
-                <div class="eps-box"></div>
-                <button type="button" class="btn-o" onclick="addEpisode(this)">+ إضافة حلقة لهذا الموسم</button>
-            `;
-            sBox.appendChild(sDiv);
-            addEpisode(sDiv.querySelector('.btn-o'));
-        }
+    function removeEpisode(sIdx, eIdx) {
+      const cat = document.getElementById("editCatSelect").value;
+      const id = document.getElementById("editItemSelect").value;
+      const item = getListByCat(cat).find(x => x.id === id);
+      if (!item) return;
+      item.seasons[sIdx].episodes.splice(eIdx, 1);
+      if (item.seasons[sIdx].episodes.length === 0) item.seasons.splice(sIdx, 1);
+      saveLocalOverrides();
+      loadEditItemDetails();
+      renderGrid();
+    }
 
-        function addEpisode(btn) {
-            const epsBox = btn.parentElement.querySelector('.eps-box');
-            const epNum = epsBox.children.length + 1;
-            const r = document.createElement('div');
-            r.className = 'row';
-            r.innerHTML = `
-                <input type="text" class="fc ep-name" style="width:38%" value="الحلقة ${epNum}">
-                <input type="text" class="fc ep-code" style="width:62%" placeholder="رقم/رابط رسالة الحلقة">
-            `;
-            epsBox.appendChild(r);
-        }
+    function deleteCurrentItem() {
+      if (!confirm("هل أنت متأكد من حذف هذا العمل بالكامل؟")) return;
+      const cat = document.getElementById("editCatSelect").value;
+      const id = document.getElementById("editItemSelect").value;
+      if (cat === "movies") movies = movies.filter(x => x.id !== id);
+      else if (cat === "cartoons") cartoons = cartoons.filter(x => x.id !== id);
+      else series = series.filter(x => x.id !== id);
+      saveLocalOverrides();
+      populateEditItems();
+      renderGrid();
+    }
 
-        function saveItem() {
-            const title = document.getElementById('inTitle').value.trim();
-            const type = document.getElementById('inType').value;
-            const year = document.getElementById('inYear').value.trim();
-            const poster = document.getElementById('inPoster').value.trim();
-            const desc = document.getElementById('inDesc').value.trim();
-            if (!title) return alert("أدخل الاسم!");
+    function updateExportBox() {
+      const box = document.getElementById("exportedCodeArea");
+      if (!box) return;
+      box.value = `    let movies = ${JSON.stringify(movies, null, 2)};\n\n    let cartoons = ${JSON.stringify(cartoons, null, 2)};\n\n    let series = ${JSON.stringify(series, null, 2)};`;
+    }
 
-            const item = { id: Date.now(), title, type, year, poster, desc };
+    function copyExportedCode() {
+      updateExportBox();
+      const box = document.getElementById("exportedCodeArea");
+      box.select();
+      box.setSelectionRange(0, 999999);
+      navigator.clipboard.writeText(box.value).then(() => {
+        alert("تم نسخ كود البيانات بالكامل!");
+      }).catch(() => {
+        document.execCommand("copy");
+        alert("تم نسخ الكود!");
+      });
+    }
 
-            if (type === 'movie') {
-                const lbls = document.querySelectorAll('.q-lbl');
-                const codes = document.querySelectorAll('.q-code');
-                const qualities = [];
-                for (let i = 0; i < lbls.length; i++) {
-                    if (lbls[i].value.trim() && codes[i].value.trim()) {
-                        qualities.push({ label: lbls[i].value.trim(), code: codes[i].value.trim() });
-                    }
-                }
-                if (!qualities.length) return alert("أضف دقة ورابط/رقم رسالة واحداً على الأقل!");
-                item.qualities = qualities;
-            } else {
-                const seasons = [];
-                document.querySelectorAll('.season-block').forEach(sb => {
-                    const sName = sb.querySelector('.s-name').value.trim() || "موسم";
-                    const episodes = [];
-                    sb.querySelectorAll('.row').forEach(er => {
-                        const en = er.querySelector('.ep-name').value.trim();
-                        const ec = er.querySelector('.ep-code').value.trim();
-                        if (en && ec) episodes.push({ name: en, code: ec });
-                    });
-                    if (episodes.length) seasons.push({ name: sName, episodes });
-                });
-                if (!seasons.length) return alert("أضف موسماً وحلقة واحدة على الأقل!");
-                item.seasons = seasons;
-            }
-
-            mediaList.unshift(item);
-            localStorage.setItem('jamilo_tv_media', JSON.stringify(mediaList));
-            document.getElementById('inTitle').value = '';
-            document.getElementById('inYear').value = '';
-            document.getElementById('inPoster').value = '';
-            document.getElementById('inDesc').value = '';
-            renderGrid();
-            renderAdminList();
-            alert("تم الحفظ بنجاح!");
-        }
-
-        function deleteItem(id) {
-            if (confirm("حذف هذا العنصر؟")) {
-                mediaList = mediaList.filter(i => i.id !== id);
-                localStorage.setItem('jamilo_tv_media', JSON.stringify(mediaList));
-                renderGrid();
-                renderAdminList();
-            }
-        }
-
-        function renderAdminList() {
-            const box = document.getElementById('adminList');
-            box.innerHTML = mediaList.length ? '' : '<p style="color:var(--mut);font-size:13px;">لا يوجد محتوى بعد.</p>';
-            mediaList.forEach(i => {
-                const d = document.createElement('div');
-                d.className = 'adm-item';
-                d.innerHTML = `<span>${i.title} (${i.type === 'movie' ? 'فيلم' : 'كرتون'})</span><button class="del" onclick="deleteItem(${i.id})">حذف</button>`;
-                box.appendChild(d);
-            });
-        }
-
-        function exportHTML() {
-            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-            const dataStr = `let defaultMediaList = ${JSON.stringify(mediaList, null, 2)};`;
-            html = html.replace(/\/\*DATA_START\*\/[\s\S]*?\/\*DATA_END\*\//, `/*DATA_START*/\n        ${dataStr}\n        ///*DATA_END*/`);
-            navigator.clipboard.writeText(html).then(() => {
-                alert("تم نسخ الكود المحدّث! الصقه في index.html على GitHub.");
-            }).catch(() => alert("تعذر النسخ التلقائي."));
-        }
-
-        renderGrid();
-    </script>
+    renderGrid();
+  </script>
 </body>
 </html>
